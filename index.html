@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MORENA · XV</title>
+  <meta name="description" content="Estás invitado a los XV de Morena. Sábado 23 de enero de 2027." />
+  <meta name="theme-color" content="#07070b" />
+
+  <!-- Tipografías: Editorial de alto contraste + Sans geométrica moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Barra de progreso de lectura -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Audio (Tercer Cielo - No crezcas más) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/audio/Tercer Cielo - No Crezcas Más (Letras Lyric).mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Botón flotante de música con ecualizador animado -->
+  <button id="music-toggle" class="music-pill hidden" aria-label="Controlar música">
+    <span class="eq-bars" id="eq-bars" aria-hidden="true">
+      <i></i><i></i><i></i><i></i>
+    </span>
+    <span class="music-label" id="music-label">ON</span>
+  </button>
+
+  <!-- PANTALLA DE INGRESO CINEMATOGRÁFICA -->
+  <div id="welcome-screen" class="welcome-screen">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+
+    <div class="welcome-inner">
+      <span class="xv-watermark" aria-hidden="true">XV</span>
+      <p class="kicker">23 · 01 · 2027</p>
+      <h1 class="welcome-name">Morena</h1>
+      <p class="welcome-tagline">Una noche para brillar juntos</p>
+
+      <button id="enter-btn" class="btn-shimmer">
+        <span>Ingresar a la invitación</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M5 12h14M13 5l7 7-7 7" />
+        </svg>
+      </button>
+      <span class="sound-hint">Subí el volumen para una mejor experiencia</span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL MOBILE-FIRST -->
+  <main class="shell">
+
+    <!-- Fondo ambiental editorial -->
+    <div class="ambient-layer" aria-hidden="true">
+      <div class="glow glow-top"></div>
+      <div class="glow glow-mid"></div>
+      <div class="glow glow-bottom"></div>
+    </div>
+
+    <!-- 1. HERO FULL-BLEED (usa la foto vertical 1) -->
+    <header class="hero">
+      <div class="hero-media">
+        <img src="assets/img/foto-v1.jpg" alt="Morena XV" class="hero-img" />
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="hero-top">
+        <span class="glass-badge">MIS XV AÑOS</span>
+        <span class="glass-badge">23 · 01 · 27</span>
+      </div>
+
+      <div class="hero-bottom">
+        <p class="hero-eyebrow">Save the night</p>
+        <h1 class="hero-title">Morena</h1>
+        <p class="hero-location">Saladillo · Buenos Aires</p>
+        <a href="#versiculo" class="scroll-indicator" aria-label="Deslizar hacia abajo">
+          <span class="scroll-line"></span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. VERSÍCULO PRINCIPAL -->
+    <section id="versiculo" class="section reveal">
+      <div class="glass-panel quote-panel">
+        <span class="accent-dot"></span>
+        <blockquote class="verse-text">
+          <!-- Pegá aquí el texto exacto de Salmos 1:3 -->
+          "Será como un árbol plantado junto a corrientes de agua, que da su fruto en su tiempo, y su hoja
+          no cae; y todo lo que hace prosperará".        </blockquote>
+        <cite class="verse-ref">Salmos 1:3</cite>
+      </div>
+    </section>
+
+    <!-- 3. CUENTA REGRESIVA MINIMALISTA -->
+    <section class="section reveal">
+      <span class="kicker">Cuenta regresiva</span>
+      <h2 class="section-heading">Falta cada vez menos</h2>
+
+      <div class="countdown-bento">
+        <div class="count-cell">
+          <span class="count-num" id="days">00</span>
+          <span class="count-lbl">Días</span>
+        </div>
+        <div class="count-cell">
+          <span class="count-num" id="hours">00</span>
+          <span class="count-lbl">Horas</span>
+        </div>
+        <div class="count-cell">
+          <span class="count-num" id="minutes">00</span>
+          <span class="count-lbl">Min</span>
+        </div>
+        <div class="count-cell">
+          <span class="count-num" id="seconds">00</span>
+          <span class="count-lbl">Seg</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CUÁNDO Y DÓNDE (BENTO GRID) -->
+    <section class="section reveal">
+      <span class="kicker">Coordenadas</span>
+      <h2 class="section-heading">La noche</h2>
+
+      <div class="bento-grid">
+        <div class="glass-panel bento-half">
+          <span class="bento-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="4" width="18" height="18" rx="3" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+          </span>
+          <span class="bento-label">Fecha</span>
+          <strong class="bento-value">23 Ene 2027</strong>
+          <span class="bento-sub">Sábado</span>
+        </div>
+
+        <div class="glass-panel bento-half">
+          <span class="bento-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </span>
+          <span class="bento-label">Horario</span>
+          <strong class="bento-value">21:30 hs</strong>
+          <span class="bento-sub">Puntualidad</span>
+        </div>
+
+        <div class="glass-panel bento-full venue-card">
+          <span class="bento-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z" />
+              <circle cx="12" cy="9.5" r="2.5" />
+            </svg>
+          </span>
+          <span class="bento-label">Salón</span>
+          <strong class="bento-value venue-name">Salón Bancarios de la Pcia.</strong>
+          <span class="bento-sub">Saladillo, Buenos Aires</span>
+
+          <div class="btn-group">
+            <a
+              href="https://maps.app.goo.gl/BfesjGQrMsAPUK8A9"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-light"
+            >
+              Ver ubicación en Maps
+            </a>
+            <a
+              href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV+de+Morena&dates=20270124T003000Z/20270124T083000Z&details=Te+espero+para+celebrar+mis+15+a%C3%B1os.&location=Sal%C3%B3n+Bancarios+de+la+Provincia,+Saladillo"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              Agendar en calendario
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FRASE EDITORIAL INTERMEDIA (editable) -->
+    <section class="section phrase-strip reveal">
+      <p class="statement-text">
+        Hay noches que se sueñan toda la vida, <em>pero solo se vuelven mágicas cuando se comparten.</em>
+      </p>
+    </section>
+
+    <!-- 6. LOOKBOOK DE FOTOS (3 horizontales + 2 verticales sin recortar) -->
+    <section class="section lookbook-section reveal">
+      <div class="lookbook-header">
+        <span class="kicker">Galería</span>
+        <h2 class="section-heading">Lookbook</h2>
+        <p class="helper-text">Deslizá y tocá cualquier foto para verla en pantalla completa</p>
+      </div>
+
+      <div class="lookbook-track" id="lookbook-track">
+        <!-- Vertical 1 -->
+        <button type="button" class="lookbook-card is-vertical" data-index="0" aria-label="Ampliar foto 1">
+          <img src="assets/img/foto-v1.jpg" alt="Morena foto 1" loading="lazy" />
+        </button>
+
+        <!-- Horizontal 1 -->
+        <button type="button" class="lookbook-card is-horizontal" data-index="1" aria-label="Ampliar foto 2">
+          <img src="assets/img/foto-h1.jpg" alt="Morena foto 2" loading="lazy" />
+        </button>
+
+        <!-- Horizontal 2 -->
+        <button type="button" class="lookbook-card is-horizontal" data-index="2" aria-label="Ampliar foto 3">
+          <img src="assets/img/foto-h2.jpg" alt="Morena foto 3" loading="lazy" />
+        </button>
+
+        <!-- Vertical 2 -->
+        <button type="button" class="lookbook-card is-vertical" data-index="3" aria-label="Ampliar foto 4">
+          <img src="assets/img/foto-v2.jpg" alt="Morena foto 4" loading="lazy" />
+        </button>
+
+        <!-- Horizontal 3 -->
+        <button type="button" class="lookbook-card is-horizontal" data-index="4" aria-label="Ampliar foto 5">
+          <img src="assets/img/foto-h3.jpg" alt="Morena foto 5" loading="lazy" />
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. DRESS CODE -->
+    <section class="section reveal">
+      <div class="glass-panel dress-panel">
+        <span class="kicker">Dress Code</span>
+        <h2 class="dress-title">Elegante Sport</h2>
+        <p class="body-copy">
+          Comodidad con estilo para disfrutar, bailar y celebrar toda la noche.
+        </p>
+      </div>
+    </section>
+
+    <!-- 8. REGALOS (ALIAS + URNA) -->
+    <section class="section reveal">
+      <div class="glass-panel gift-panel">
+        <span class="kicker">Regalos</span>
+        <h2 class="section-heading">Si querés tener un detalle</h2>
+        <p class="body-copy">
+          Tu presencia es lo más importante para mí. Si además deseás acompañarme con un regalo, podés hacerlo de cualquiera de estas formas:
+        </p>
+
+        <div class="gift-options">
+          <!-- Alias -->
+          <div class="gift-block">
+            <span class="bento-label">Transferencia · Alias</span>
+            <div class="alias-row">
+              <span class="alias-code" id="alias-value">Moree.xvv</span>
+              <button type="button" class="btn-copy" id="copy-alias-btn">
+                Copiar
+              </button>
+            </div>
+          </div>
+
+          <!-- Urna -->
+          <div class="gift-block">
+            <span class="bento-label">En el salón</span>
+            <p class="urna-text">
+              También habrá una <strong>urna</strong> disponible durante la fiesta.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONFIRMACIÓN DIRECTA POR WHATSAPP (SIN FORMULARIO) -->
+    <section class="section rsvp-section reveal" id="confirmar">
+      <div class="glass-panel rsvp-panel">
+        <span class="kicker">RSVP</span>
+        <h2 class="section-heading">Confirmá tu asistencia</h2>
+        <p class="body-copy">
+          Por favor avisanos antes del <strong>17 de enero de 2027</strong> para organizar todo a la perfección.
+        </p>
+
+        <a
+          href="https://wa.me/5492344406069?text=%C2%A1Hola!%20Quiero%20confirmar%20mi%20asistencia%20a%20los%20XV%20de%20Morena%20%E2%9C%A8"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-shimmer rsvp-cta"
+        >
+          <span>Confirmar por WhatsApp</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M5 12h14M13 5l7 7-7 7" />
+          </svg>
+        </a>
+        <span class="rsvp-phone">WhatsApp · 2344-406069</span>
+      </div>
+    </section>
+
+    <!-- 10. CIERRE + FOOTER DANIEL'S LABORATORIO DE IMAGEN -->
+    <footer class="footer reveal">
+      <p class="closing-line">¡Te espero para festejar una noche inolvidable!</p>
+      <p class="closing-name">Morena</p>
+
+      <div class="footer-brand">
+        <span class="credit-caption">Diseño &amp; Desarrollo</span>
+        <img
+          src="assets/img/Logo.webp"
+          alt="Daniel's Laboratorio de Imagen"
+          class="daniels-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
+        />
+        <span class="daniels-fallback" style="display: none;">
+          Daniel's Laboratorio de Imagen
+        </span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- VISOR PANTALLA COMPLETA (LIGHTBOX) -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button type="button" class="lb-close" id="lb-close" aria-label="Cerrar">&times;</button>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Foto anterior">&#8249;</button>
+    <img id="lb-img" class="lb-img" src="" alt="Vista ampliada" />
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Foto siguiente">&#8250;</button>
+    <span class="lb-counter" id="lb-counter">1 / 5</span>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Alias copiado: Moree.xvv</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
